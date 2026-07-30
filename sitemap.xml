@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- PUBLIC FACE -->
+  <url><loc>https://luxurymarinelife.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://luxurymarinelife.com/the-fleet</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://luxurymarinelife.com/fleet</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://luxurymarinelife.com/charter</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://luxurymarinelife.com/destinations</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luxurymarinelife.com/journal</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luxurymarinelife.com/membership</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luxurymarinelife.com/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://luxurymarinelife.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luxurymarinelife.com/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://luxurymarinelife.com/legal</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://luxurymarinelife.com/invest</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://luxurymarinelife.com/smart-marina</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://luxurymarinelife.com/solutions</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <!-- BOAT SHOW (Revenue Sprint) -->
+  <url><loc>https://luxurymarinelife.com/boat-show</loc><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://luxurymarinelife.com/miami-charters</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+  <!-- LIFESTYLE & CLUBS -->
+  <url><loc>https://luxurymarinelife.com/hottyyachtclub</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://luxurymarinelife.com/acyachtclub</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://luxurymarinelife.com/hyyc-events</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://luxurymarinelife.com/health-on-the-water</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://luxurymarinelife.com/affiliate</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://luxurymarinelife.com/real-estate-brokers</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <!-- GARMN & IMPACT -->
+  <url><loc>https://luxurymarinelife.com/garmn-impact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://luxurymarinelife.com/garmn.yacht</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/garmn.boat</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/garmn/depreciation</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <!-- FIRST LOOK EQUITIES -->
+  <url><loc>https://luxurymarinelife.com/firstlook</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- AIEDGE UNIVERSITY (waitlist interstitial · sponsored by First Look Equities) -->
+  <url><loc>https://luxurymarinelife.com/aiedge-university</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+
+  <!-- GARMN POINTS NETWORK (vendor / marina / store / restaurant / school co-op) -->
+  <url><loc>https://luxurymarinelife.com/vendor-partner</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+  <!-- SMARTYACHT -->
+  <url><loc>https://luxurymarinelife.com/smartyacht/demo</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://luxurymarinelife.com/smartyacht/deck</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://luxurymarinelife.com/smartyacht/digitize</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <!-- SIGNUP FLOWS -->
+  <url><loc>https://luxurymarinelife.com/broker-signup</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://luxurymarinelife.com/owner-signup</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://luxurymarinelife.com/captain-signup</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://luxurymarinelife.com/crew-signup</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <!-- FLEET DETAIL PAGES (14 vessels) -->
+  <url><loc>https://luxurymarinelife.com/yacht/snack-money</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/80-panther</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/70-azimut</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/65-flybridge</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/60-azimut</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/55-azimut</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/60-sundancer</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/26-sundeck</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/77-azimut</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/64-pershing</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/50-prestige</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/43-pardo</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/40-vandutch</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://luxurymarinelife.com/yacht/37-axopar</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>

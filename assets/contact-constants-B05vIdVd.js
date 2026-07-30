@@ -1,0 +1,1 @@
+const n="+1 (336) 652-1387",s="+13366521387",t="13366521387",A="Hi! I'm interested in booking a luxury yacht charter with Luxury Marine Life.",o=`https://wa.me/${t}?text=${encodeURIComponent(A)}`,a="info@luxurymarinelife.com",e="+1-336-652-1387";export{a as I,e as S,o as W,n as a,s as b,t as c,A as d};

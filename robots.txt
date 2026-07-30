@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Block authenticated/admin paths
+Disallow: /admin
+Disallow: /admin/
+Disallow: /member/
+Disallow: /dashboards/
+Disallow: /client-dashboard
+Disallow: /post-login
+Disallow: /pending-review
+Disallow: /unauthorized
+Disallow: /auth/
+
+# Block gated investor portal
+Disallow: /firstlook
+
+Sitemap: https://luxurymarinelife.com/sitemap.xml

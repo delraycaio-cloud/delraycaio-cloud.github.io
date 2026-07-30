@@ -1,0 +1,41 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Luxury Marine Life OceanCrest Logo Concept</title>
+  <desc id="desc">Circular crest with LML monogram, horizon wave, and nautical star accents.</desc>
+  <defs>
+    <linearGradient id="bg" x1="128" y1="96" x2="896" y2="928" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#152A4A"/>
+      <stop offset="1" stop-color="#091527"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="164" y1="146" x2="860" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E4C582"/>
+      <stop offset="1" stop-color="#B98A3A"/>
+    </linearGradient>
+    <linearGradient id="aqua" x1="258" y1="542" x2="760" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6CE5FF"/>
+      <stop offset="1" stop-color="#00ADEE"/>
+    </linearGradient>
+    <filter id="glow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feComposite in="blur" in2="SourceAlpha" operator="in"/>
+      <feBlend mode="screen" in="SourceGraphic" in2="blur"/>
+    </filter>
+  </defs>
+
+  <circle cx="512" cy="512" r="430" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="420" stroke="url(#gold)" stroke-width="8"/>
+  <circle cx="512" cy="512" r="372" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+
+  <path d="M214 534C290 486 366 464 436 470C521 476 573 544 650 548C719 553 781 517 810 487"
+        stroke="url(#aqua)" stroke-width="14" stroke-linecap="round" opacity="0.9" filter="url(#glow)"/>
+  <path d="M232 588C314 543 376 528 448 532C530 536 585 592 666 594C736 596 778 570 796 554"
+        stroke="#6CE5FF" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+
+  <path d="M352 320V694H420V620H470V694H538V320H470V554H420V320H352Z" fill="url(#gold)"/>
+  <path d="M566 320V694H639C737 694 805 628 805 508C805 388 737 320 639 320H566ZM635 388C690 388 734 434 734 508C734 582 690 626 635 626H635H634H634H633H632H631H630H629H627H625H623H621H619H616H614H611H608H605H602H599V388H635Z" fill="url(#gold)"/>
+  <path d="M556 714H808" stroke="#B98A3A" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+
+  <path d="M512 190L527 224H564L535 246L546 280L512 260L478 280L489 246L460 224H497L512 190Z" fill="#E4C582"/>
+  <path d="M512 770L520 788H540L524 800L530 818L512 807L494 818L500 800L484 788H504L512 770Z" fill="#00ADEE" opacity="0.9"/>
+
+  <text x="512" y="862" text-anchor="middle" fill="#E8D4A8" font-size="44" font-family="Cinzel, 'Times New Roman', serif" letter-spacing="10">LUXURY MARINE LIFE</text>
+</svg>

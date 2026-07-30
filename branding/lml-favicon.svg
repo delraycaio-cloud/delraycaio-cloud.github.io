@@ -1,0 +1,29 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Luxury Marine Life Tidal Monogram</title>
+  <desc id="desc">Minimal circular monogram with LML letterform and wave stroke accents.</desc>
+  <defs>
+    <linearGradient id="ring" x1="148" y1="148" x2="876" y2="876" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDBA73"/>
+      <stop offset="1" stop-color="#9B6E2C"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="310" y1="210" x2="740" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#142844"/>
+      <stop offset="1" stop-color="#071123"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="256" y1="560" x2="756" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9EEFFF"/>
+      <stop offset="1" stop-color="#00ADEE"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="220" fill="#F7F9FC"/>
+  <circle cx="512" cy="512" r="372" fill="white"/>
+  <circle cx="512" cy="512" r="372" stroke="url(#ring)" stroke-width="16"/>
+  <circle cx="512" cy="512" r="320" fill="url(#ink)"/>
+
+  <path d="M374 332V690H436V530L500 590L564 530V690H626V332H564V450L500 512L436 450V332H374Z" fill="#E4C582"/>
+  <path d="M332 596C396 548 436 534 492 540C548 546 596 590 652 594C700 597 728 581 748 562" stroke="url(#wave)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M340 638C408 598 446 588 500 592C552 596 598 630 658 632" stroke="#6CE5FF" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+
+  <text x="512" y="790" text-anchor="middle" fill="#E4C582" font-size="34" font-family="Cinzel, 'Times New Roman', serif" letter-spacing="8">LUXURY MARINE LIFE</text>
+</svg>

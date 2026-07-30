@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanlorenzo Yachts | Made to Measure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-ocean: #0a1628;
+            --luxury-gold: #c9a962;
+            --pearl: #f5f3f0;
+            --steel: #8a9199;
+            --midnight: #050a12;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--midnight);
+            color: var(--pearl);
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+        
+        .slide-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(5,10,18,0.3) 0%, rgba(5,10,18,0.7) 50%, rgba(5,10,18,0.95) 100%);
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            width: 100%;
+            padding: 2rem;
+        }
+        
+        .gold-accent {
+            color: var(--luxury-gold);
+        }
+        
+        .gold-border {
+            border-color: var(--luxury-gold);
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 169, 98, 0.2);
+        }
+        
+        .text-shadow {
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .vertical-line {
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--luxury-gold), transparent);
+        }
+        
+        .horizontal-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--luxury-gold), transparent);
+        }
+        
+        .navigation-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid rgba(201, 169, 98, 0.4);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background: var(--luxury-gold);
+            border-color: var(--luxury-gold);
+            transform: scale(1.2);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--luxury-gold);
+            z-index: 100;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .fade-in {
+            opacity: 0;
+        }
+        
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        
+        .slide-number {
+            font-size: 8rem;
+            font-weight: 200;
+            opacity: 0.1;
+            position: absolute;
+            right: -2rem;
+            top: -2rem;
+            line-height: 1;
+        }
+        
+        .heritage-card {
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        
+        .heritage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(201, 169, 98, 0.1);
+        }
+        
+        .model-range {
+            transition: all 0.4s ease;
+        }
+        
+        .model-range:hover {
+            transform: scale(1.02);
+        }
+        
+        .designer-tag {
+            transition: all 0.3s ease;
+        }
+        
+        .designer-tag:hover {
+            background: rgba(201, 169, 98, 0.2);
+            transform: translateX(10px);
+        }
+        
+        @media (max-width: 768px) {
+            .slide-number {
+                font-size: 4rem;
+                right: 0;
+                top: 0;
+            }
+            .navigation-dots {
+                right: 1rem;
+                bottom: 2rem;
+                top: auto;
+                flex-direction: row;
+                transform: none;
+            }
+        }
+        
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        .reveal-text {
+            overflow: hidden;
+        }
+        
+        .reveal-text span {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+        
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .spec-item {
+            border-left: 2px solid rgba(201, 169, 98, 0.3);
+            padding-left: 1.5rem;
+        }
+        
+        .image-reveal {
+            clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+        }
+        
+        .image-reveal.revealed {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="antialiased">
+
+    <div class="grain-overlay"></div>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="navigation-dots" id="navDots"></div>
+
+    <!-- Slide 1: Title / Opening -->
+    <section class="slide" id="slide-1" data-slide="1">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/en.yachtingaddress.com/1ee4cbaddd10f8769ad6080205432978dec45f6c.jpg');"></div>
+        <div class="slide-content flex flex-col items-center text-center">
+            <div class="fade-up">
+                <p class="text-sm tracking-[0.3em] uppercase mb-6 text-gray-400">Luxury Marine Life Presents</p>
+                <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl mb-4 text-shadow italic">
+                    Sanlorenzo
+                </h1>
+                <div class="horizontal-line w-32 mx-auto my-8"></div>
+                <p class="text-xl md:text-2xl font-light tracking-wider mb-12 text-gray-300">
+                    MADE TO MEASURE
+                </p>
+                <div class="glass-panel px-8 py-6 max-w-2xl mx-auto rounded-sm">
+                    <p class="text-lg leading-relaxed text-gray-200">
+                        For over six decades, Sanlorenzo has represented the pinnacle of Italian craftsmanship and innovation in the maritime world.
+                    </p>
+                </div>
+            </div>
+            <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 fade-in">
+                <div class="flex flex-col items-center gap-2 text-gray-400 text-sm tracking-widest">
+                    <span>SCROLL TO EXPLORE</span>
+                    <div class="w-px h-12 bg-gradient-to-b from-gray-600 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 2: Legacy of Excellence -->
+    <section class="slide" id="slide-2" data-slide="2">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/adria.sanlorenzoyacht.com/db24e3c1e841c84ac2b5bc2a76d756d1186836f9.jpg');"></div>
+        <div class="slide-content">
+            <div class="slide-number font-serif">02</div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-up">
+                    <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Heritage</p>
+                    <h2 class="font-serif text-5xl md:text-6xl mb-8 leading-tight">
+                        A Legacy of<br>Excellence
+                    </h2>
+                    <div class="space-y-6 text-gray-300 leading-relaxed">
+                        <p class="text-lg">
+                            Sanlorenzo's story begins in <span class="gold-accent font-semibold">1958</span>, when it was founded near Florence, Italy. With over 65 years of yacht-building mastery, the company relocated to Viareggio—Italy's historic yachting hub.
+                        </p>
+                        <p class="text-lg border-l-2 border-yellow-600 pl-6">
+                            What truly sets Sanlorenzo apart is their <em class="text-white">"Made to Measure"</em> philosophy. Unlike mass-produced yachts, every Sanlorenzo is crafted as a unique masterpiece, tailored specifically to each owner's vision.
+                        </p>
+                    </div>
+                </div>
+                <div class="fade-up space-y-6">
+                    <div class="glass-panel p-8 rounded-sm">
+                        <div class="flex items-baseline gap-4 mb-2">
+                            <span class="font-serif text-6xl gold-accent">65+</span>
+                            <span class="text-sm tracking-widest uppercase">Years</span>
+                        </div>
+                        <p class="text-gray-400">Of Italian yacht-building mastery</p>
+                    </div>
+                    <div class="glass-panel p-8 rounded-sm">
+                        <div class="flex items-baseline gap-4 mb-2">
+                            <span class="font-serif text-6xl gold-accent">1958</span>
+                            <span class="text-sm tracking-widest uppercase">Founded</span>
+                        </div>
+                        <p class="text-gray-400">Near Florence, Italy</p>
+                    </div>
+                    <div class="glass-panel p-8 rounded-sm">
+                        <div class="flex items-baseline gap-4 mb-2">
+                            <span class="font-serif text-6xl gold-accent">100%</span>
+                            <span class="text-sm tracking-widest uppercase">Custom</span>
+                        </div>
+                        <p class="text-gray-400">Made to measure philosophy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Timeless Design (Image Focus) -->
+    <section class="slide" id="slide-3" data-slide="3">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/static.dezeen.com/c21d927e3b19ef3e2aa472da1ba746fb3cd42883.jpg');"></div>
+        <div class="absolute inset-0 bg-black/40 z-0"></div>
+        <div class="slide-content flex items-end pb-24">
+            <div class="max-w-3xl fade-up">
+                <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Design Philosophy</p>
+                <h2 class="font-serif text-5xl md:text-7xl mb-6 text-shadow">
+                    Timeless Design
+                </h2>
+                <p class="text-xl text-gray-200 leading-relaxed max-w-2xl">
+                    Just look at these stunning lines. This is what Italian design excellence looks like on the water. Every curve, every detail is meticulously crafted.
+                </p>
+                <div class="mt-8 flex gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-px bg-yellow-600 mb-2 mx-auto"></div>
+                        <p class="text-xs tracking-widest uppercase">Elegance</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-px bg-yellow-600 mb-2 mx-auto"></div>
+                        <p class="text-xs tracking-widest uppercase">Precision</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-px bg-yellow-600 mb-2 mx-auto"></div>
+                        <p class="text-xs tracking-widest uppercase">Harmony</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Made to Measure Philosophy -->
+    <section class="slide" id="slide-4" data-slide="4">
+        <div class="slide-content">
+            <div class="slide-number font-serif">04</div>
+            <div class="text-center max-w-4xl mx-auto mb-16 fade-up">
+                <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Personalization</p>
+                <h2 class="font-serif text-5xl md:text-6xl mb-6">Made to Measure</h2>
+                <p class="text-xl text-gray-300">Your yacht becomes a true extension of who you are</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="heritage-card glass-panel p-8 rounded-sm fade-up">
+                    <div class="w-12 h-12 border border-yellow-600 rounded-full flex items-center justify-center mb-6">
+                        <span class="font-serif text-2xl">01</span>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-4">Personalized Design</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Collaborations with world-class designers to create your unique vision.
+                    </p>
+                </div>
+                <div class="heritage-card glass-panel p-8 rounded-sm fade-up">
+                    <div class="w-12 h-12 border border-yellow-600 rounded-full flex items-center justify-center mb-6">
+                        <span class="font-serif text-2xl">02</span>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-4">Bespoke Layouts</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Interior configurations tailored to match your exact lifestyle needs.
+                    </p>
+                </div>
+                <div class="heritage-card glass-panel p-8 rounded-sm fade-up">
+                    <div class="w-12 h-12 border border-yellow-600 rounded-full flex items-center justify-center mb-6">
+                        <span class="font-serif text-2xl">03</span>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-4">Finest Materials</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Custom material selections from the finest sources worldwide.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Model Ranges -->
+    <section class="slide" id="slide-5" data-slide="5">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cdn.boatinternational.com/0d132861415f6df98b7ae15b93ef21edf4d39506.jpg');"></div>
+        <div class="slide-content">
+            <div class="slide-number font-serif">05</div>
+            <div class="mb-12 fade-up">
+                <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">The Fleet</p>
+                <h2 class="font-serif text-5xl md:text-6xl mb-4">Model Ranges</h2>
+                <p class="text-gray-300 max-w-2xl">Diverse ranges to suit different cruising styles</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="model-range glass-panel p-10 rounded-sm fade-up cursor-pointer group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="font-serif text-4xl mb-2 group-hover:gold-accent transition-colors">SL Range</h3>
+                            <p class="text-sm tracking-widest uppercase text-gray-400">Planing Yachts</p>
+                        </div>
+                        <div class="w-16 h-16 border border-yellow-600/30 rounded-full flex items-center justify-center group-hover:border-yellow-600 transition-colors">
+                            <span class="text-2xl">→</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        Sporty performance and elegant design—perfect for those who love speed without compromising luxury.
+                    </p>
+                    <div class="flex gap-4 text-sm">
+                        <span class="px-3 py-1 border border-white/20 rounded-full">Speed</span>
+                        <span class="px-3 py-1 border border-white/20 rounded-full">Elegance</span>
+                        <span class="px-3 py-1 border border-white/20 rounded-full">Performance</span>
+                    </div>
+                </div>
+                
+                <div class="model-range glass-panel p-10 rounded-sm fade-up cursor-pointer group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="font-serif text-4xl mb-2 group-hover:gold-accent transition-colors">SD Range</h3>
+                            <p class="text-sm tracking-widest uppercase text-gray-400">Semi-Displacement</p>
+                        </div>
+                        <div class="w-16 h-16 border border-yellow-600/30 rounded-full flex items-center justify-center group-hover:border-yellow-600 transition-colors">
+                            <span class="text-2xl">→</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        Designed for efficient, comfortable long-distance cruising. Ideal for extended voyages where comfort and fuel efficiency matter most.
+                    </p>
+                    <div class="flex gap-4 text-sm">
+                        <span class="px-3 py-1 border border-white/20 rounded-full">Efficiency</span>
+                        <span class="px-3 py-1 border border-white/20 rounded-full">Range</span>
+                        <span class="px-3 py-1 border border-white/20 rounded-full">Comfort</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Superyacht Excellence -->
+    <section class="slide" id="slide-6" data-slide="6">
+        <div class="slide-content">
+            <div class="slide-number font-serif">06</div>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="fade-up">
+                    <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Superyachts</p>
+                    <h2 class="font-serif text-5xl md:text-6xl mb-8 leading-tight">
+                        Steel & Explorer<br>Ranges
+                    </h2>
+                    
+                    <div class="space-y-8">
+                        <div class="border-l-2 border-yellow-600 pl-6">
+                            <h3 class="font-serif text-2xl mb-2">Steel Range</h3>
+                            <p class="text-gray-400 leading-relaxed mb-2">
+                                Spanning 52 to 72 meters of pure opulence. These steel-hulled superyachts represent the apex of maritime luxury.
+                            </p>
+                            <span class="text-sm gold-accent">52m - 72m Length</span>
+                        </div>
+                        
+                        <div class="border-l-2 border-yellow-600 pl-6">
+                            <h3 class="font-serif text-2xl mb-2">Explorer Range</h3>
+                            <p class="text-gray-400 leading-relaxed mb-2">
+                                Long-range expedition yachts capable of covering 4,500 nautical miles. Built for exploring the world's most remote destinations.
+                            </p>
+                            <span class="text-sm gold-accent">4,500 NM Range</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative fade-up">
+                    <div class="image-reveal rounded-sm overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/sanlorenzoyachts.co.uk/f511cbd240d9f64009af600ce070ca3c312f114a.jpg" alt="Sanlorenzo Steel Superyacht" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 glass-panel p-6 rounded-sm max-w-xs">
+                        <p class="font-serif text-lg italic">"The apex of maritime luxury"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7: SD90 Featured -->
+    <section class="slide" id="slide-7" data-slide="7">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cdn.boatinternational.com/0d132861415f6df98b7ae15b93ef21edf4d39506.jpg');"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-0"></div>
+        <div class="slide-content">
+            <div class="max-w-2xl fade-up">
+                <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Featured Model</p>
+                <h2 class="font-serif text-6xl md:text-7xl mb-6">SD90</h2>
+                <p class="text-xl text-gray-200 leading-relaxed mb-8">
+                    Widely recognized as the benchmark for intelligent cruising in the under-28-meter category. This vessel perfectly balances performance, efficiency, and luxurious living space.
+                </p>
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="font-serif text-3xl gold-accent mb-1">28m</div>
+                        <div class="text-xs tracking-widest uppercase text-gray-400">Category</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-serif text-3xl gold-accent mb-1">Intelligent</div>
+                        <div class="text-xs tracking-widest uppercase text-gray-400">Cruising</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-serif text-3xl gold-accent mb-1">Balanced</div>
+                        <div class="text-xs tracking-widest uppercase text-gray-400">Design</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8: Asymmetric Design -->
+    <section class="slide" id="slide-8" data-slide="8">
+        <div class="slide-content">
+            <div class="slide-number font-serif">08</div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1 relative fade-up">
+                    <div class="image-reveal rounded-sm overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/i0.wp.com/59fc1c96dbeeaa16b2437d71c4e0b302c23283a3.jpg" alt="Asymmetric Design" class="w-full h-auto">
+                    </div>
+                    <div class="absolute top-4 right-4 glass-panel px-4 py-2 rounded-sm">
+                        <span class="text-sm tracking-widest">REVOLUTIONARY</span>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2 fade-up">
+                    <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Innovation</p>
+                    <h2 class="font-serif text-5xl md:text-6xl mb-6 leading-tight">
+                        Revolutionary<br>Asymmetric Design
+                    </h2>
+                    <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                        Sanlorenzo's SL Asymmetric series completely redefines yacht layout with groundbreaking innovation.
+                    </p>
+                    <div class="glass-panel p-6 rounded-sm mb-6 border-l-4 border-yellow-600">
+                        <p class="text-2xl font-serif mb-2">10-15%</p>
+                        <p class="text-gray-400">More interior space than traditional designs</p>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        By creating a port-side walkway and dedicating the entire starboard side to a full-beam saloon, Sanlorenzo achieves revolutionary spatial design.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 9: Asymmetric Visual -->
+    <section class="slide" id="slide-9" data-slide="9">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/i0.wp.com/9c62045bfa5ea4d892888eb21f28507beb4c35a0.jpg');"></div>
+        <div class="absolute inset-0 bg-black/30 z-0"></div>
+        <div class="slide-content flex items-center justify-center text-center">
+            <div class="fade-up max-w-3xl">
+                <p class="text-sm tracking-[0.3em] uppercase mb-6 gold-accent">Aerial Perspective</p>
+                <h2 class="font-serif text-4xl md:text-5xl mb-6 text-shadow">
+                    Innovation You Can See and Feel
+                </h2>
+                <p class="text-lg text-gray-200">
+                    Notice how the layout maximizes every inch of space while maintaining those beautiful, sleek lines.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 10: SHE Heritage -->
+    <section class="slide" id="slide-10" data-slide="10">
+        <div class="slide-content">
+            <div class="slide-number font-serif">10</div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-up">
+                    <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Heritage Edition</p>
+                    <h2 class="font-serif text-5xl md:text-6xl mb-2">SHE</h2>
+                    <p class="text-lg text-gray-400 mb-8">Sanlorenzo Heritage Edition</p>
+                    
+                    <p class="text-lg leading-relaxed mb-6 text-gray-300">
+                        A beautiful tribute to Italian yachtmaking traditions. This 26-meter vessel draws inspiration from the minimalist elegance of 1960s yachting.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-2 h-2 bg-yellow-600 rounded-full"></div>
+                            <span class="text-gray-300">Mahogany finishes</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-2 h-2 bg-yellow-600 rounded-full"></div>
+                            <span class="text-gray-300">Warm color palette</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-2 h-2 bg-yellow-600 rounded-full"></div>
+                            <span class="text-gray-300">First yacht with Volvo Penta's hybrid IPS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-panel p-6 rounded-sm inline-block">
+                        <p class="font-serif italic text-lg">"Classic elegance reimagined for the modern era"</p>
+                    </div>
+                </div>
+                
+                <div class="fade-up">
+                    <div class="image-reveal rounded-sm overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.boatinternational.com/61b2618d59a1bbe67bc45b21f94ad8657b764504.jpg" alt="SHE Heritage Yacht" class="w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 11: World-Class Design Partners -->
+    <section class="slide" id="slide-11" data-slide="11">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/top-yachtdesign.com/df2233c2a2a1fde02dac658de6916da05add84fe.jpg');"></div>
+        <div class="slide-content">
+            <div class="slide-number font-serif">11</div>
+            <div class="max-w-4xl mx-auto text-center mb-16 fade-up">
+                <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Collaboration</p>
+                <h2 class="font-serif text-5xl md:text-6xl mb-6">World-Class Design Partners</h2>
+                <p class="text-xl text-gray-300">When you own a Sanlorenzo, you're not just buying a yacht—you're acquiring a designer masterpiece.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <div class="designer-tag glass-panel p-6 rounded-sm fade-up cursor-pointer">
+                    <h3 class="font-serif text-2xl mb-2">Piero Lissoni</h3>
+                    <p class="text-sm text-gray-400">Contemporary interior design brilliance</p>
+                </div>
+                <div class="designer-tag glass-panel p-6 rounded-sm fade-up cursor-pointer">
+                    <h3 class="font-serif text-2xl mb-2">Patricia Urquiola</h3>
+                    <p class="text-sm text-gray-400">Innovative spatial concepts</p>
+                </div>
+                <div class="designer-tag glass-panel p-6 rounded-sm fade-up cursor-pointer">
+                    <h3 class="font-serif text-2xl mb-2">Zuccon International</h3>
+                    <p class="text-sm text-gray-400">Exterior styling with precision</p>
+                </div>
+                <div class="designer-tag glass-panel p-6 rounded-sm fade-up cursor-pointer">
+                    <h3 class="font-serif text-2xl mb-2">Christian Liaigre</h3>
+                    <p class="text-sm text-gray-400">Sophisticated interiors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 12: Interior Excellence -->
+    <section class="slide" id="slide-12" data-slide="12">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/static.dezeen.com/c21d927e3b19ef3e2aa472da1ba746fb3cd42883.jpg');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent z-0"></div>
+        <div class="slide-content flex items-end pb-24">
+            <div class="max-w-3xl fade-up">
+                <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Craftsmanship</p>
+                <h2 class="font-serif text-5xl md:text-7xl mb-6 text-shadow">
+                    Interior Excellence
+                </h2>
+                <p class="text-xl text-gray-200 leading-relaxed">
+                    Step inside any Sanlorenzo and you'll discover exquisite interiors where every material, every finish, every detail has been carefully considered. This is what Italian craftsmanship looks like when perfection is the only standard.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 13: Sustainability -->
+    <section class="slide" id="slide-13" data-slide="13">
+        <div class="slide-content">
+            <div class="slide-number font-serif">13</div>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="fade-up">
+                    <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Future Forward</p>
+                    <h2 class="font-serif text-5xl md:text-6xl mb-8">Pioneering Sustainability</h2>
+                    <p class="text-lg text-gray-300 leading-relaxed mb-8">
+                        Sanlorenzo isn't just building beautiful yachts—they're leading the industry toward a sustainable future.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-yellow-600">01</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Green Methanol Fuel Cell</h4>
+                                <p class="text-gray-400 text-sm">Revolutionary technology for zero-emission yachting</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-yellow-600">02</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Hybrid Propulsion</h4>
+                                <p class="text-gray-400 text-sm">Advanced systems for efficient cruising</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-yellow-600">03</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Efficiency Optimization</h4>
+                                <p class="text-gray-400 text-sm">Pioneering the path to zero-emission yachting</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-up">
+                    <div class="glass-panel p-10 rounded-sm border border-yellow-600/30">
+                        <p class="font-serif text-3xl italic mb-6 leading-relaxed">
+                            "Luxury and environmental responsibility aren't mutually exclusive—Sanlorenzo proves it every day."
+                        </p>
+                        <div class="horizontal-line w-full mb-6"></div>
+                        <p class="text-sm tracking-widest uppercase text-gray-400">Commitment to Tomorrow</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 14: Performance Specs -->
+    <section class="slide" id="slide-14" data-slide="14">
+        <div class="slide-content">
+            <div class="slide-number font-serif">14</div>
+            <div class="text-center max-w-4xl mx-auto mb-16 fade-up">
+                <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Engineering</p>
+                <h2 class="font-serif text-5xl md:text-6xl mb-6">Performance Excellence</h2>
+                <p class="text-xl text-gray-300">Engineering that delivers both thrilling performance and reliable, long-distance capability</p>
+            </div>
+            
+            <div class="spec-grid max-w-5xl mx-auto">
+                <div class="spec-item fade-up">
+                    <div class="font-serif text-5xl gold-accent mb-2">29</div>
+                    <div class="text-sm tracking-widest uppercase mb-2">Knots</div>
+                    <p class="text-gray-400 text-sm">Top speed capability</p>
+                </div>
+                <div class="spec-item fade-up">
+                    <div class="font-serif text-5xl gold-accent mb-2">4,500</div>
+                    <div class="text-sm tracking-widest uppercase mb-2">Nautical Miles</div>
+                    <p class="text-gray-400 text-sm">Extended range for ocean exploration</p>
+                </div>
+                <div class="spec-item fade-up">
+                    <div class="font-serif text-5xl gold-accent mb-2">65+</div>
+                    <div class="text-sm tracking-widest uppercase mb-2">Years</div>
+                    <p class="text-gray-400 text-sm">Of engineering mastery</p>
+                </div>
+                <div class="spec-item fade-up">
+                    <div class="font-serif text-5xl gold-accent mb-2">100%</div>
+                    <div class="text-sm tracking-widest uppercase mb-2">Italian</div>
+                    <p class="text-gray-400 text-sm">Craftsmanship & design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 15: Viareggio -->
+    <section class="slide" id="slide-15" data-slide="15">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/adria.sanlorenzoyacht.com/db24e3c1e841c84ac2b5bc2a76d756d1186836f9.jpg');"></div>
+        <div class="absolute inset-0 bg-black/50 z-0"></div>
+        <div class="slide-content flex items-center justify-center text-center">
+            <div class="fade-up max-w-3xl">
+                <p class="text-sm tracking-[0.3em] uppercase mb-6 gold-accent">Origin</p>
+                <h2 class="font-serif text-5xl md:text-6xl mb-6 text-shadow">
+                    Built in Viareggio
+                </h2>
+                <p class="text-xl text-gray-200 leading-relaxed mb-8">
+                    Every Sanlorenzo is built in Viareggio, Italy—the heart of Italian yachting excellence. This is where centuries of maritime tradition meet modern innovation.
+                </p>
+                <div class="inline-flex items-center gap-4 glass-panel px-8 py-4 rounded-sm">
+                    <div class="w-2 h-2 bg-yellow-600 rounded-full animate-pulse"></div>
+                    <span class="tracking-widest text-sm">ITALIAN YACHTING HUB</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 16: The Experience -->
+    <section class="slide" id="slide-16" data-slide="16">
+        <div class="slide-content">
+            <div class="slide-number font-serif">16</div>
+            <div class="max-w-4xl mx-auto text-center mb-16 fade-up">
+                <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Ownership</p>
+                <h2 class="font-serif text-5xl md:text-6xl mb-6">The Sanlorenzo Experience</h2>
+                <p class="text-xl text-gray-300">Owning a Sanlorenzo means more than acquiring a yacht</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <div class="glass-panel p-8 rounded-sm text-center fade-up group hover:border-yellow-600 transition-colors border border-transparent">
+                    <div class="w-16 h-16 mx-auto mb-4 border border-yellow-600/30 rounded-full flex items-center justify-center group-hover:border-yellow-600 transition-colors">
+                        <span class="font-serif text-2xl">01</span>
+                    </div>
+                    <h3 class="font-serif text-xl mb-2">Design Consultation</h3>
+                    <p class="text-gray-400 text-sm">Personalized throughout the building process</p>
+                </div>
+                <div class="glass-panel p-8 rounded-sm text-center fade-up group hover:border-yellow-600 transition-colors border border-transparent">
+                    <div class="w-16 h-16 mx-auto mb-4 border border-yellow-600/30 rounded-full flex items-center justify-center group-hover:border-yellow-600 transition-colors">
+                        <span class="font-serif text-2xl">02</span>
+                    </div>
+                    <h3 class="font-serif text-xl mb-2">World-Class Craftsmanship</h3>
+                    <p class="text-gray-400 text-sm">From Italian artisans</p>
+                </div>
+                <div class="glass-panel p-8 rounded-sm text-center fade-up group hover:border-yellow-600 transition-colors border border-transparent">
+                    <div class="w-16 h-16 mx-auto mb-4 border border-yellow-600/30 rounded-full flex items-center justify-center group-hover:border-yellow-600 transition-colors">
+                        <span class="font-serif text-2xl">03</span>
+                    </div>
+                    <h3 class="font-serif text-xl mb-2">Cutting-Edge Tech</h3>
+                    <p class="text-gray-400 text-sm">Latest technology integration</p>
+                </div>
+                <div class="glass-panel p-8 rounded-sm text-center fade-up group hover:border-yellow-600 transition-colors border border-transparent">
+                    <div class="w-16 h-16 mx-auto mb-4 border border-yellow-600/30 rounded-full flex items-center justify-center group-hover:border-yellow-600 transition-colors">
+                        <span class="font-serif text-2xl">04</span>
+                    </div>
+                    <h3 class="font-serif text-xl mb-2">After-Sales Support</h3>
+                    <p class="text-gray-400 text-sm">Continues long after delivery</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-up">
+                <p class="text-lg text-gray-300">You become part of the Sanlorenzo family</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 17: Why Choose -->
+    <section class="slide" id="slide-17" data-slide="17">
+        <div class="slide-content">
+            <div class="slide-number font-serif">17</div>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="fade-up">
+                    <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">The Difference</p>
+                    <h2 class="font-serif text-5xl md:text-6xl mb-8">Why Choose Sanlorenzo?</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start">
+                            <div class="w-8 h-8 border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-yellow-600 text-sm">✓</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">65+ Years of Italian Excellence</h4>
+                                <p class="text-gray-400">Decades of mastery and innovation</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-8 h-8 border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-yellow-600 text-sm">✓</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Unmatched Customization</h4>
+                                <p class="text-gray-400">No other builder offers this level of personalization</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-8 h-8 border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-yellow-600 text-sm">✓</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Award-Winning Designs</h4>
+                                <p class="text-gray-400">Consistent international recognition</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-8 h-8 border border-yellow-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-yellow-600 text-sm">✓</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Industry-Leading Sustainability</h4>
+                                <p class="text-gray-400">Pioneering the future of yachting</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-up">
+                    <div class="glass-panel p-10 rounded-sm text-center border border-yellow-600/30">
+                        <p class="font-serif text-4xl italic mb-6 leading-relaxed">
+                            "When you choose Sanlorenzo, you're choosing the absolute best."
+                        </p>
+                        <div class="horizontal-line w-24 mx-auto mb-6"></div>
+                        <p class="text-sm tracking-widest uppercase gold-accent">The Pinnacle of Yachting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 18: Living Spaces -->
+    <section class="slide" id="slide-18" data-slide="18">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cdn.boatinternational.com/0d132861415f6df98b7ae15b93ef21edf4d39506.jpg');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
+        <div class="slide-content flex items-end pb-24">
+            <div class="max-w-3xl fade-up">
+                <p class="text-sm tracking-[0.3em] uppercase mb-4 gold-accent">Lifestyle</p>
+                <h2 class="font-serif text-5xl md:text-7xl mb-6 text-shadow">
+                    Living Spaces at Sea
+                </h2>
+                <p class="text-xl text-gray-200 leading-relaxed mb-8">
+                    Imagine this—your living space at sea. Where luxury meets the horizon. Where every sunrise and sunset becomes part of your daily experience. This is the Sanlorenzo lifestyle.
+                </p>
+                <div class="flex gap-8">
+                    <div class="text-center">
+                        <div class="w-px h-12 bg-yellow-600 mx-auto mb-2"></div>
+                        <p class="text-xs tracking-widest">SUNRISE</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-px h-12 bg-yellow-600 mx-auto mb-2"></div>
+                        <p class="text-xs tracking-widest">HORIZON</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-px h-12 bg-yellow-600 mx-auto mb-2"></div>
+                        <p class="text-xs tracking-widest">SUNSET</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 19: Closing -->
+    <section class="slide" id="slide-19" data-slide="19">
+        <div class="slide-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/en.yachtingaddress.com/1ee4cbaddd10f8769ad6080205432978dec45f6c.jpg');"></div>
+        <div class="slide-content flex flex-col items-center text-center">
+            <div class="fade-up max-w-3xl">
+                <p class="text-sm tracking-[0.3em] uppercase mb-6 gold-accent">Begin Your Journey</p>
+                <h2 class="font-serif text-5xl md:text-7xl mb-8 text-shadow">
+                    Experience Sanlorenzo
+                </h2>
+                <p class="text-xl text-gray-200 leading-relaxed mb-12">
+                    Where Italian craftsmanship meets innovation. Where your dreams of the perfect yacht become reality.
+                </p>
+                
+                <div class="glass-panel p-8 rounded-sm mb-12 inline-block max-w-2xl">
+                    <p class="text-lg mb-4">At Luxury Marine Life, we're proud to represent Sanlorenzo and help you discover the yacht that's made to measure for your life.</p>
+                    <div class="horizontal-line w-full mb-4"></div>
+                    <p class="font-serif text-2xl italic gold-accent">Thank you</p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                    <a href="https://luxurymarinelife.com" target="_blank" class="px-8 py-4 bg-yellow-600/20 border border-yellow-600 rounded-sm hover:bg-yellow-600/30 transition-all tracking-widest text-sm">
+                        VISIT LUXURYMARINELIFE.COM
+                    </a>
+                    <button onclick="alert('Contact form would open here')" class="px-8 py-4 border border-white/30 rounded-sm hover:border-white transition-all tracking-widest text-sm">
+                        CONTACT US
+                    </button>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-8 left-0 right-0 text-center fade-in">
+                <p class="text-xs text-gray-500 tracking-widest">LUXURY MARINE LIFE © 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Register ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + "%";
+        });
+        
+        // Navigation dots
+        const slides = document.querySelectorAll('.slide');
+        const navDotsContainer = document.getElementById('navDots');
+        
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('div');
+            dot.className = 'nav-dot';
+            dot.addEventListener('click', () => {
+                slide.scrollIntoView({ behavior: 'smooth' });
+            });
+            navDotsContainer.appendChild(dot);
+        });
+        
+        const dots = document.querySelectorAll('.nav-dot');
+        
+        // Intersection Observer for active dot
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const slideNum = entry.target.getAttribute('data-slide');
+                    dots.forEach((dot, idx) => {
+                        if (idx === parseInt(slideNum) - 1) {
+                            dot.classList.add('active');
+                        } else {
+                            dot.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+        
+        slides.forEach(slide => observer.observe(slide));
+        
+        // GSAP Animations
+        slides.forEach((slide, index) => {
+            const fadeUps = slide.querySelectorAll('.fade-up');
+            const fadeIns = slide.querySelectorAll('.fade-in');
+            const imageReveals = slide.querySelectorAll('.image-reveal');
+            
+            // Fade up animations
+            fadeUps.forEach((el, i) => {
+                gsap.fromTo(el, 
+                    { opacity: 0, y: 30 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        delay: i * 0.1,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: slide,
+                            start: "top 60%",
+                            toggleActions: "play none none reverse"
+                        }
+                    }
+                );
+            });
+            
+            // Fade in animations
+            fadeIns.forEach((el, i) => {
+                gsap.fromTo(el,
+                    { opacity: 0 },
+                    {
+                        opacity: 1,
+                        duration: 1,
+                        delay: 0.5 + (i * 0.2),
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: slide,
+                            start: "top 60%",
+                            toggleActions: "play none none reverse"
+                        }
+                    }
+                );
+            });
+            
+            // Image reveal animations
+            imageReveals.forEach((el) => {
+                gsap.fromTo(el,
+                    { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)" },
+                    {
+                        clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+                        duration: 1.2,
+                        ease: "power3.inOut",
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 70%",
+                            toggleActions: "play none none reverse"
+                        }
+                    }
+                );
+            });
+            
+            // Parallax effect for backgrounds
+            const bg = slide.querySelector('.slide-bg');
+            if (bg) {
+                gsap.to(bg, {
+                    yPercent: 20,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: slide,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            }
+        });
+        
+        // Smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LML Gift System — Operator Guide</title>
+<style>
+  :root{--navy:#0c1a2e;--navy2:#112543;--navy3:#0a1626;--gold:#c9a86a;--gold2:#d8c08a;--cream:#eee8da;--muted:#9aa6b6;--line:rgba(201,168,106,.24);--ok:#5bbd8b;--teal:#00d4b8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--navy);color:var(--cream);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;color:#fff;font-weight:600;letter-spacing:.01em}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(180deg,#0a1626,#0c1a2e);border-bottom:1px solid var(--line);padding:30px 0}
+  .crest{width:46px;height:46px;border-radius:10px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
+  header h1{font-size:30px;margin-top:14px}
+  header p{color:var(--muted);font-size:14px}
+  .live{display:inline-flex;align-items:center;gap:7px;background:rgba(91,189,139,.12);border:1px solid var(--ok);color:var(--ok);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;margin-top:14px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  section{padding:26px 0;border-bottom:1px solid rgba(201,168,106,.12)}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
+  h2{font-size:25px;margin-bottom:6px}
+  h3{font-size:18px;margin:18px 0 8px;color:var(--gold2)}
+  p{margin-bottom:12px}
+  .muted{color:var(--muted)}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+  .mini{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .mini .ic{font-size:24px}
+  .mini b{display:block;color:#fff;margin-top:6px;font-size:15px}
+  .mini span{color:var(--muted);font-size:12.5px}
+  ol{margin:8px 0 8px 0;padding-left:0;counter-reset:step;list-style:none}
+  ol li{position:relative;padding:10px 0 10px 44px;border-bottom:1px solid rgba(201,168,106,.08)}
+  ol li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:8px;background:var(--gold);color:#1a1205;font-weight:800;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;font-size:14px}
+  ol li b{color:#fff}
+  .codebox{font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace;background:var(--navy3);border:1px solid var(--line);border-radius:7px;padding:2px 8px;color:var(--gold2);font-size:13px}
+  .shot{display:block;width:100%;max-width:300px;margin:16px auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .shotcap{text-align:center;color:var(--muted);font-size:12.5px;margin-top:-6px}
+  .callout{background:rgba(201,168,106,.08);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:15px 18px;margin:16px 0;font-size:14px}
+  .callout.teal{border-left-color:var(--teal);background:rgba(0,212,184,.07)}
+  .callout b{color:var(--gold2)}
+  .check{list-style:none;display:grid;gap:8px;margin-top:8px}
+  .check li{background:var(--navy2);border:1px solid var(--line);border-radius:9px;padding:11px 14px;font-size:13.5px;display:flex;gap:10px}
+  .check .y{color:var(--ok);font-weight:800;flex:none}
+  footer{padding:26px 0 60px;text-align:center;color:#6b7889;font-size:12.5px}
+  a{color:var(--gold2)}
+  @media (max-width:560px){.cards3{grid-template-columns:1fr}header h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="crest">L</div>
+  <h1>Gift System — Operator Guide</h1>
+  <p>Luxury Marine Life · how to issue, redeem &amp; book a charter with gift cards</p>
+  <div class="live"><span class="dot"></span> LIVE on luxurymarinelife.com · tested 2026-06-24</div>
+</div></header>
+
+<main class="wrap">
+
+  <section>
+    <div class="eyebrow">In one breath</div>
+    <h2>What this does</h2>
+    <p>You hand someone a gift card by <b>QR code, an NFC tag tap, or a direct link</b>. They open it on any phone, accept it in <b>one tap</b>, and the value is theirs — for charters, upgrades, white-glove service, or give-back. You and Angelina (only you two) can see who referred whom.</p>
+    <div class="cards3">
+      <div class="mini"><div class="ic">🎁</div><b>Issue</b><span>send a gift card</span></div>
+      <div class="mini"><div class="ic">📲</div><b>Redeem</b><span>they accept it</span></div>
+      <div class="mini"><div class="ic">⛵</div><b>Book</b><span>apply to a charter</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Step 1</div>
+    <h2>Issue — send a gift card</h2>
+    <p class="muted">You do this on the admin dashboard. Sign in first at <b>luxurymarinelife.com</b> with your Google account.</p>
+    <ol>
+      <li>Go to <span class="codebox">luxurymarinelife.com/admin/gift-cards</span></li>
+      <li>Type the <b>card code</b> from your <b>LML_Code_Bank.xlsx</b> (e.g. <span class="codebox">VIP-GOLD-XXXX-XXXX</span>)</li>
+      <li>Add the recipient's <b>name &amp; email</b> (optional — pre-fills their screen)</li>
+      <li>Pick how they'll get it: <b>QR code</b>, <b>NFC tap</b>, or <b>Direct send</b></li>
+      <li>Tap <b>"Generate secure gift link"</b> — a QR code and link appear</li>
+      <li>Deliver it: show the <b>QR</b> to scan, <b>tap a written NFC tag</b> (Android), or hit <b>Share / Email / Text</b></li>
+    </ol>
+    <div class="callout"><b>Want an affiliate (like Angelina) to send it?</b> Open "Assign this card to an affiliate first," paste their user ID, and assign. They can then share that exact card from their own login, and the referral is credited to them.</div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Step 2</div>
+    <h2>Redeem — what the recipient sees</h2>
+    <p>They scan the QR, tap the tag, or open the link. They see the real gift and accept it in one tap (a quick Google sign-in secures it to <i>their</i> account so no one else can use it).</p>
+    <svg class="shot" viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The recipient's claim screen: a Splash gift of $50 with name and email fields and a Continue with Google and accept button">
+      <rect x="4" y="4" width="292" height="592" rx="38" fill="#0c1a2e" stroke="#c9a86a" stroke-opacity=".4"/>
+      <rect x="120" y="20" width="60" height="9" rx="4.5" fill="#0a1626"/>
+      <rect x="24" y="48" width="252" height="200" rx="20" fill="url(#hg)"/>
+      <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1626"/><stop offset="1" stop-color="#112543"/></linearGradient></defs>
+      <circle cx="150" cy="92" r="26" fill="none" stroke="#c9a86a" stroke-width="1.5"/>
+      <path d="M141 92h18M150 83v18M144 86l12 12M156 86l-12 12" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="150" y="142" text-anchor="middle" fill="#9aa6b6" font-family="sans-serif" font-size="9" letter-spacing="2">YOU'VE RECEIVED A GIFT</text>
+      <text x="150" y="172" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="22" font-weight="600">Splash · <tspan fill="#22D3EE">$50</tspan></text>
+      <text x="150" y="194" text-anchor="middle" fill="#9aa6b6" font-family="sans-serif" font-size="11">in Luxury Marine Life credit</text>
+      <text x="150" y="284" text-anchor="middle" fill="#9aa6b6" font-family="sans-serif" font-size="11">Accept it in one tap.</text>
+      <text x="34" y="320" fill="#9aa6b6" font-family="sans-serif" font-size="8.5" letter-spacing="1">YOUR NAME</text>
+      <rect x="34" y="328" width="232" height="40" rx="11" fill="#0a1626" stroke="#c9a86a" stroke-opacity=".26"/>
+      <text x="48" y="353" fill="#eee8da" font-family="sans-serif" font-size="12">Demo Guest</text>
+      <text x="34" y="388" fill="#9aa6b6" font-family="sans-serif" font-size="8.5" letter-spacing="1">YOUR EMAIL</text>
+      <rect x="34" y="396" width="232" height="40" rx="11" fill="#0a1626" stroke="#c9a86a" stroke-opacity=".26"/>
+      <text x="48" y="421" fill="#5d6b7e" font-family="sans-serif" font-size="12">you@email.com</text>
+      <rect x="34" y="456" width="232" height="46" rx="23" fill="#c9a86a"/>
+      <text x="150" y="484" text-anchor="middle" fill="#1a1205" font-family="sans-serif" font-size="12.5" font-weight="700">Continue with Google &amp; accept</text>
+      <text x="150" y="528" text-anchor="middle" fill="#9aa6b6" font-family="sans-serif" font-size="8">🛡 Single-use encrypted link · secured to your account</text>
+      <text x="150" y="546" text-anchor="middle" fill="#9aa6b6" font-family="sans-serif" font-size="8">10% of every transaction funds GARMN</text>
+    </svg>
+    <p class="shotcap">The recipient's screen — a faithful render. Values are from the <b>live</b> test: <span class="codebox">previewGiftClaimV1</span> returned <span class="codebox">valid:true · Splash · $50</span>.</p>
+    <div class="callout"><b>Why the one tap?</b> These cards are real money. Binding the gift to a signed-in account is what stops anyone who merely sees a code from draining it. Looking at the gift takes zero friction; only <i>accepting</i> signs in.</div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Step 3</div>
+    <h2>Book the charter (use the value)</h2>
+    <p class="muted">Once accepted, the gift is credit on their account. To put it toward a charter:</p>
+    <ol>
+      <li>Go to <span class="codebox">luxurymarinelife.com/gift-cards</span> — their balance is linked to their login</li>
+      <li>Choose a service — <b>charter, upgrade, white-glove, club event,</b> or <b>give-back</b></li>
+      <li>Apply the gift credit; the balance <b>carries forward</b> until it's spent</li>
+      <li>To book a specific trip, open <span class="codebox">luxurymarinelife.com/charter</span>, pick the experience, and apply the gift credit at checkout</li>
+    </ol>
+    <div class="callout teal"><b>The 10% pledge rides along.</b> 10% of every transaction funds GARMN ocean impact — it's stated right on the recipient's screen.</div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Private to you two</div>
+    <h2>Affiliate tracking — who referred whom</h2>
+    <p>On the same admin dashboard, scroll to <b>"Affiliate tracking."</b> It lists every referral and a per-affiliate rollup. <b>Only you and Angelina can see it</b> — it's locked at the database level, so not even other admins can read it.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">On your iPhone</div>
+    <h2>Load it like an app</h2>
+    <ol>
+      <li>Open <span class="codebox">luxurymarinelife.com</span> in <b>Safari</b></li>
+      <li>Tap the <b>Share</b> button (the box with an up-arrow)</li>
+      <li>Tap <b>"Add to Home Screen"</b> — it installs like an app, full-screen</li>
+      <li>Open it, tap your profile, and <b>sign in with Google</b></li>
+      <li><b>NFC:</b> to open a gift from a tag, just hold the top of your iPhone near it — iPhone reads NFC tags natively, no app needed</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="eyebrow">What I verified — live</div>
+    <h2>Test results</h2>
+    <ul class="check">
+      <li><span class="y">✓</span> All 5 functions deployed &amp; live on ac-godmode-titan (us-central1)</li>
+      <li><span class="y">✓</span> Affiliate tracking <b>restricted</b> — blocked without the viewer claim</li>
+      <li><span class="y">✓</span> Accepting a gift <b>requires sign-in</b> (cards can't be drained by code)</li>
+      <li><span class="y">✓</span> Issuing is <b>admin-only</b>; affiliates can only share cards assigned to them</li>
+      <li><span class="y">✓</span> A real gift link was generated &amp; previewed live — the screen above</li>
+    </ul>
+    <div class="callout"><b>Honest note on "RFID phone tap":</b> true phone-to-phone NFC transfer isn't possible on the web (Apple never allowed it; Android removed it in 2019). So we use the secure equivalent that works on <i>every</i> phone: one signed, single-use link delivered by QR, an NFC-tag tap, or direct send. Same "tap or scan, then accept" experience — nothing faked.</div>
+  </section>
+
+</main>
+<footer class="wrap">Luxury Marine Life · Gift System Operator Guide · built &amp; tested by your CAIO swarm</footer>
+</body>
+</html>

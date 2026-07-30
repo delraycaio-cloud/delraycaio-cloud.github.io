@@ -1,0 +1,88 @@
+{
+  "name": "Luxury Marine Life",
+  "short_name": "LML",
+  "description": "Miami's premier yacht charter, brokerage, and luxury marine concierge platform. Powered by AI.",
+  "theme_color": "#112543",
+  "background_color": "#05070f",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "lang": "en-US",
+  "categories": [
+    "travel",
+    "lifestyle",
+    "business",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/branding/android-chrome-192x192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/branding/android-chrome-512x512.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/branding/lml-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book a Charter",
+      "short_name": "Charter",
+      "description": "Explore and book Miami luxury yacht charters",
+      "url": "/charter?source=pwa_shortcut",
+      "icons": [
+        {
+          "src": "/branding/android-chrome-192x192.webp",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Browse the Fleet",
+      "short_name": "Fleet",
+      "description": "View all SmartYacht vessels",
+      "url": "/the-fleet?source=pwa_shortcut",
+      "icons": [
+        {
+          "src": "/branding/android-chrome-192x192.webp",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "LML Shop",
+      "short_name": "Shop",
+      "description": "UltraShear marine wellness products",
+      "url": "/shop?source=pwa_shortcut",
+      "icons": [
+        {
+          "src": "/branding/android-chrome-192x192.webp",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "AC Yacht Club",
+      "short_name": "ACYC",
+      "description": "Apply for founders membership",
+      "url": "/acyachtclub?source=pwa_shortcut",
+      "icons": [
+        {
+          "src": "/branding/android-chrome-192x192.webp",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

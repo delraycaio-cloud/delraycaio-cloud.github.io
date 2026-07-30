@@ -1,0 +1,1 @@
+import{j as a}from"./ui-primitives-CVFCcFQB.js";import"./vendor-DG6wWiwi.js";import{c as t}from"./index-ISbU5JDw.js";function c({className:r,...o}){return a.jsx("div",{"data-slot":"card",className:t("bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",r),...o})}export{c as C};
